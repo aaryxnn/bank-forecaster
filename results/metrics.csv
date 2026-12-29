@@ -1,4 +1,204 @@
 model,bank,target,horizon,n,mae,rmse,mase
+arima,Bank of America,expense,1,79,480.174,603.467,0.721
+arima,Bank of America,expense,4,76,741.005,923.339,1.090
+arima,Bank of America,revenue,1,79,1290.419,1769.157,0.833
+arima,Bank of America,revenue,4,76,2026.513,2675.580,1.310
+arima,Citibank,expense,1,79,885.850,1277.941,0.784
+arima,Citibank,expense,4,76,1137.337,1535.918,1.005
+arima,Citibank,revenue,1,79,1220.135,1820.366,0.946
+arima,Citibank,revenue,4,76,1131.388,1406.482,0.873
+arima,Fifth Third,expense,1,79,85.151,145.170,1.119
+arima,Fifth Third,expense,4,76,131.841,198.566,1.731
+arima,Fifth Third,revenue,1,79,191.112,320.198,1.037
+arima,Fifth Third,revenue,4,76,260.273,372.991,1.432
+arima,Huntington,expense,1,79,115.441,323.702,1.135
+arima,Huntington,expense,4,76,136.502,346.040,1.351
+arima,Huntington,revenue,1,79,67.646,111.577,0.910
+arima,Huntington,revenue,4,76,123.377,192.028,1.720
+arima,JPMorgan Chase,expense,1,79,896.653,1260.455,0.695
+arima,JPMorgan Chase,expense,4,76,1255.874,1632.829,0.973
+arima,JPMorgan Chase,revenue,1,79,1310.869,1675.672,0.670
+arima,JPMorgan Chase,revenue,4,76,2321.551,3015.537,1.184
+arima,PNC,expense,1,79,153.339,244.115,0.994
+arima,PNC,expense,4,76,295.917,391.701,2.049
+arima,PNC,revenue,1,79,186.808,309.585,0.891
+arima,PNC,revenue,4,76,435.113,605.632,2.243
+arima,TD Bank,expense,1,79,169.684,323.671,1.554
+arima,TD Bank,expense,4,76,298.211,430.752,2.856
+arima,TD Bank,revenue,1,79,156.890,271.444,1.209
+arima,TD Bank,revenue,4,76,285.824,369.233,2.310
+arima,Truist,expense,1,79,355.471,1082.968,1.989
+arima,Truist,expense,4,76,495.255,1094.509,3.127
+arima,Truist,revenue,1,79,164.039,328.090,0.909
+arima,Truist,revenue,4,76,415.319,675.709,2.289
+arima,U.S. Bank,expense,1,79,149.417,221.230,0.904
+arima,U.S. Bank,expense,4,76,221.387,308.494,1.348
+arima,U.S. Bank,revenue,1,79,138.235,197.106,0.789
+arima,U.S. Bank,revenue,4,76,228.798,309.626,1.301
+arima,Wells Fargo,expense,1,79,617.048,840.101,0.800
+arima,Wells Fargo,expense,4,76,1381.355,1692.136,1.769
+arima,Wells Fargo,revenue,1,79,783.842,1105.850,0.595
+arima,Wells Fargo,revenue,4,76,2418.866,2896.629,1.742
+arima_macro,Bank of America,expense,1,79,525.510,643.315,0.795
+arima_macro,Bank of America,expense,4,76,832.970,1071.565,1.229
+arima_macro,Bank of America,revenue,1,79,1386.819,1966.917,0.898
+arima_macro,Bank of America,revenue,4,76,2263.435,3035.629,1.445
+arima_macro,Citibank,expense,1,79,930.490,1419.217,0.838
+arima_macro,Citibank,expense,4,76,1381.390,1786.262,1.245
+arima_macro,Citibank,revenue,1,79,1442.066,2093.861,1.110
+arima_macro,Citibank,revenue,4,76,1278.096,1679.234,0.986
+arima_macro,Fifth Third,expense,1,79,99.864,163.159,1.324
+arima_macro,Fifth Third,expense,4,76,133.669,204.319,1.782
+arima_macro,Fifth Third,revenue,1,79,243.149,464.905,1.276
+arima_macro,Fifth Third,revenue,4,76,304.628,480.833,1.588
+arima_macro,Huntington,expense,1,79,145.501,367.383,1.301
+arima_macro,Huntington,expense,4,76,180.559,396.386,1.706
+arima_macro,Huntington,revenue,1,79,75.324,128.922,1.022
+arima_macro,Huntington,revenue,4,76,147.197,208.533,2.048
+arima_macro,JPMorgan Chase,expense,1,79,1095.823,1574.699,0.856
+arima_macro,JPMorgan Chase,expense,4,76,1778.162,2369.333,1.404
+arima_macro,JPMorgan Chase,revenue,1,79,1343.311,1742.696,0.687
+arima_macro,JPMorgan Chase,revenue,4,76,2880.775,3794.779,1.490
+arima_macro,PNC,expense,1,79,228.671,599.006,1.445
+arima_macro,PNC,expense,4,76,370.505,480.096,2.523
+arima_macro,PNC,revenue,1,79,346.289,993.674,1.513
+arima_macro,PNC,revenue,4,76,613.888,806.280,3.051
+arima_macro,TD Bank,expense,1,79,205.535,375.640,1.865
+arima_macro,TD Bank,expense,4,76,319.360,450.930,3.056
+arima_macro,TD Bank,revenue,1,79,191.721,332.502,1.506
+arima_macro,TD Bank,revenue,4,76,333.694,419.665,2.660
+arima_macro,Truist,expense,1,79,371.346,1080.180,2.110
+arima_macro,Truist,expense,4,76,579.857,1365.079,3.579
+arima_macro,Truist,revenue,1,79,186.269,361.840,1.017
+arima_macro,Truist,revenue,4,76,432.828,677.351,2.389
+arima_macro,U.S. Bank,expense,1,79,169.977,261.026,1.034
+arima_macro,U.S. Bank,expense,4,76,228.446,332.284,1.392
+arima_macro,U.S. Bank,revenue,1,79,168.124,244.824,0.957
+arima_macro,U.S. Bank,revenue,4,76,268.156,374.563,1.579
+arima_macro,Wells Fargo,expense,1,79,727.115,1220.455,0.942
+arima_macro,Wells Fargo,expense,4,76,1609.902,3465.502,2.049
+arima_macro,Wells Fargo,revenue,1,79,788.868,1198.510,0.612
+arima_macro,Wells Fargo,revenue,4,76,2364.611,3353.864,1.764
+boosting,Bank of America,expense,1,79,449.191,572.913,0.676
+boosting,Bank of America,expense,4,76,844.625,1051.583,1.252
+boosting,Bank of America,revenue,1,79,1299.873,1764.170,0.841
+boosting,Bank of America,revenue,4,76,2052.780,2629.924,1.325
+boosting,Citibank,expense,1,79,640.552,1079.749,0.570
+boosting,Citibank,expense,4,76,903.956,1164.879,0.816
+boosting,Citibank,revenue,1,79,965.697,1573.014,0.744
+boosting,Citibank,revenue,4,76,1398.503,1817.418,1.073
+boosting,Fifth Third,expense,1,79,78.608,153.938,1.052
+boosting,Fifth Third,expense,4,76,116.961,189.037,1.553
+boosting,Fifth Third,revenue,1,79,181.894,313.212,0.983
+boosting,Fifth Third,revenue,4,76,252.608,370.272,1.373
+boosting,Huntington,expense,1,79,88.797,302.782,0.940
+boosting,Huntington,expense,4,76,125.645,328.142,1.253
+boosting,Huntington,revenue,1,79,63.694,106.702,0.849
+boosting,Huntington,revenue,4,76,129.339,197.491,1.786
+boosting,JPMorgan Chase,expense,1,79,845.124,1164.757,0.660
+boosting,JPMorgan Chase,expense,4,76,1060.804,1433.894,0.837
+boosting,JPMorgan Chase,revenue,1,79,1241.049,1606.165,0.636
+boosting,JPMorgan Chase,revenue,4,76,1925.869,2669.471,1.002
+boosting,PNC,expense,1,79,151.057,255.296,1.002
+boosting,PNC,expense,4,76,273.595,390.136,1.980
+boosting,PNC,revenue,1,79,190.894,346.889,0.935
+boosting,PNC,revenue,4,76,358.485,572.531,1.951
+boosting,TD Bank,expense,1,79,125.192,297.930,1.216
+boosting,TD Bank,expense,4,76,173.849,334.914,1.861
+boosting,TD Bank,revenue,1,79,111.453,240.987,0.914
+boosting,TD Bank,revenue,4,76,199.901,302.337,1.735
+boosting,Truist,expense,1,79,239.360,793.075,1.515
+boosting,Truist,expense,4,76,392.653,911.397,2.705
+boosting,Truist,revenue,1,79,167.340,324.743,0.891
+boosting,Truist,revenue,4,76,411.593,707.108,2.249
+boosting,U.S. Bank,expense,1,79,127.929,209.776,0.774
+boosting,U.S. Bank,expense,4,76,242.665,340.549,1.448
+boosting,U.S. Bank,revenue,1,79,144.643,207.672,0.825
+boosting,U.S. Bank,revenue,4,76,282.983,357.334,1.568
+boosting,Wells Fargo,expense,1,79,567.461,800.160,0.742
+boosting,Wells Fargo,expense,4,76,1146.179,1425.428,1.519
+boosting,Wells Fargo,revenue,1,79,621.751,939.503,0.490
+boosting,Wells Fargo,revenue,4,76,1641.044,2083.568,1.277
+last_value,Bank of America,expense,1,79,479.321,635.169,0.729
+last_value,Bank of America,expense,4,76,663.539,839.480,1.029
+last_value,Bank of America,revenue,1,79,1291.875,1744.984,0.834
+last_value,Bank of America,revenue,4,76,1755.011,2281.064,1.149
+last_value,Citibank,expense,1,79,751.064,1491.042,0.676
+last_value,Citibank,expense,4,76,908.908,1467.977,0.823
+last_value,Citibank,revenue,1,79,1202.025,2041.716,0.928
+last_value,Citibank,revenue,4,76,1157.447,1510.607,0.892
+last_value,Fifth Third,expense,1,79,70.546,136.607,0.956
+last_value,Fifth Third,expense,4,76,101.946,199.903,1.389
+last_value,Fifth Third,revenue,1,79,205.566,368.917,1.118
+last_value,Fifth Third,revenue,4,76,264.992,430.105,1.480
+last_value,Huntington,expense,1,79,113.169,416.217,1.077
+last_value,Huntington,expense,4,76,161.465,449.107,1.497
+last_value,Huntington,revenue,1,79,57.305,96.999,0.774
+last_value,Huntington,revenue,4,76,133.714,212.783,1.838
+last_value,JPMorgan Chase,expense,1,79,981.841,1491.201,0.766
+last_value,JPMorgan Chase,expense,4,76,1362.051,1755.468,1.080
+last_value,JPMorgan Chase,revenue,1,79,1343.846,1689.058,0.689
+last_value,JPMorgan Chase,revenue,4,76,2294.257,3071.229,1.207
+last_value,PNC,expense,1,79,160.459,257.685,1.044
+last_value,PNC,expense,4,76,213.004,351.425,1.666
+last_value,PNC,revenue,1,79,176.297,308.906,0.869
+last_value,PNC,revenue,4,76,354.826,585.859,2.033
+last_value,TD Bank,expense,1,79,133.179,378.299,1.224
+last_value,TD Bank,expense,4,76,193.576,420.746,2.026
+last_value,TD Bank,revenue,1,79,129.346,293.963,0.970
+last_value,TD Bank,revenue,4,76,218.106,345.797,1.866
+last_value,Truist,expense,1,79,287.261,1115.177,1.669
+last_value,Truist,expense,4,76,401.345,1193.027,2.694
+last_value,Truist,revenue,1,79,136.894,291.328,0.759
+last_value,Truist,revenue,4,76,343.232,617.533,2.009
+last_value,U.S. Bank,expense,1,79,140.302,229.033,0.870
+last_value,U.S. Bank,expense,4,76,219.028,326.201,1.375
+last_value,U.S. Bank,revenue,1,79,163.098,214.198,0.914
+last_value,U.S. Bank,revenue,4,76,267.226,339.781,1.564
+last_value,Wells Fargo,expense,1,79,554.808,805.236,0.735
+last_value,Wells Fargo,expense,4,76,809.365,1224.034,1.152
+last_value,Wells Fargo,revenue,1,79,550.471,896.631,0.441
+last_value,Wells Fargo,revenue,4,76,1316.661,1974.303,1.075
+markov,Bank of America,expense,1,79,479.581,611.544,0.722
+markov,Bank of America,expense,4,76,733.090,918.939,1.079
+markov,Bank of America,revenue,1,79,1292.901,1784.623,0.833
+markov,Bank of America,revenue,4,76,1864.835,2439.273,1.211
+markov,Citibank,expense,1,79,724.413,1230.735,0.647
+markov,Citibank,expense,4,76,995.269,1468.244,0.881
+markov,Citibank,revenue,1,79,1136.495,1939.103,0.880
+markov,Citibank,revenue,4,76,1268.533,1684.676,0.976
+markov,Fifth Third,expense,1,79,77.595,138.666,1.044
+markov,Fifth Third,expense,4,76,116.334,196.101,1.545
+markov,Fifth Third,revenue,1,79,199.417,342.656,1.089
+markov,Fifth Third,revenue,4,76,296.350,434.549,1.629
+markov,Huntington,expense,1,79,103.739,330.261,1.036
+markov,Huntington,expense,4,76,160.506,380.580,1.520
+markov,Huntington,revenue,1,79,52.017,88.608,0.717
+markov,Huntington,revenue,4,76,114.274,179.523,1.575
+markov,JPMorgan Chase,expense,1,79,933.076,1296.562,0.725
+markov,JPMorgan Chase,expense,4,76,1253.786,1666.466,0.979
+markov,JPMorgan Chase,revenue,1,79,1426.935,1772.255,0.730
+markov,JPMorgan Chase,revenue,4,76,2195.787,2960.860,1.126
+markov,PNC,expense,1,79,161.993,250.038,1.036
+markov,PNC,expense,4,76,298.561,379.869,2.055
+markov,PNC,revenue,1,79,194.159,313.154,0.926
+markov,PNC,revenue,4,76,435.109,605.788,2.228
+markov,TD Bank,expense,1,79,138.342,346.310,1.256
+markov,TD Bank,expense,4,76,289.895,513.417,2.765
+markov,TD Bank,revenue,1,79,139.118,300.798,1.038
+markov,TD Bank,revenue,4,76,280.644,391.219,2.268
+markov,Truist,expense,1,79,292.948,1005.802,1.712
+markov,Truist,expense,4,76,492.939,1253.365,3.084
+markov,Truist,revenue,1,79,148.003,300.591,0.802
+markov,Truist,revenue,4,76,406.590,665.378,2.214
+markov,U.S. Bank,expense,1,79,135.806,216.659,0.826
+markov,U.S. Bank,expense,4,76,212.627,320.696,1.288
+markov,U.S. Bank,revenue,1,79,153.597,207.280,0.862
+markov,U.S. Bank,revenue,4,76,210.734,275.216,1.212
+markov,Wells Fargo,expense,1,79,716.004,1011.572,0.929
+markov,Wells Fargo,expense,4,76,1693.203,2120.452,2.158
+markov,Wells Fargo,revenue,1,79,648.192,977.413,0.505
+markov,Wells Fargo,revenue,4,76,1971.304,2496.645,1.445
 seasonal_naive,Bank of America,expense,1,79,654.902,827.971,1.005
 seasonal_naive,Bank of America,expense,4,76,663.539,839.480,1.029
 seasonal_naive,Bank of America,revenue,1,79,1735.666,2253.631,1.121

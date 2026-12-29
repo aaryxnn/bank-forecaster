@@ -2,8 +2,10 @@
 
 Forecasts quarterly revenue and expenses for 10 large US banks.
 
-**Status:** the data layer, baseline and backtester are finished. The baseline is the only model
-so far, and there are no uncertainty intervals yet.
+**Status:** the data, backtester, baseline and four forecasting models are finished. There are no
+uncertainty intervals yet. **Main result:** one quarter ahead, every model improves on the
+seasonal naive baseline, but only gradient boosting edges past simply repeating the last quarter.
+Four quarters ahead, no model beats the baseline at more than half the banks.
 
 - Revenue = net interest income + noninterest income
 - Expense = noninterest expense
@@ -25,7 +27,8 @@ Copy `.env.example` to `.env` and choose a password. No API keys are needed. The
 docker compose up -d --wait
 python -m bank_forecaster.load      # downloads and stores everything
 python -m bank_forecaster.quality   # prints the data-quality report
-python -m bank_forecaster.backtest  # writes the results and plots below
+python -m bank_forecaster.backtest  # every model and plot, about 6 minutes on 14 cores
+python -m bank_forecaster.breaks    # structural-break tests
 pytest                              # needs the database running
 ```
 
@@ -79,6 +82,7 @@ Every row has an `available_on` date, and a forecast may only use rows available
   assumption: FDIC does not provide the original publication dates.
 - GDP, unemployment and CPI are stored as they were published at the time, so later revisions
   cannot leak into earlier forecasts.
+- If a figure was late, the last published one is used. This affects GDP for 2025 Q3 and Q4.
 
 ## Baseline and backtest
 
@@ -93,7 +97,7 @@ one year earlier.
 - **MASE:** each error is divided by the average seasonal naive error inside that forecast's own
   training data, then averaged. Above 1 means errors were larger than in the training period.
 
-### Results
+### Baseline results
 
 MAE and RMSE are in millions of dollars. There are 79 one-quarter forecasts (2007 Q1 to 2026 Q3)
 and 76 four-quarter forecasts (2007 Q4 to 2026 Q3) per row, using FDIC data downloaded on
@@ -137,6 +141,84 @@ How to read these:
 - **The baseline lags growth and mergers.** The actual value was above the 1-quarter forecast 70%
   of the time.
 
+## Models
+
+Each model is a function that takes the history so far and a horizon and returns one number.
+Boosting is the exception, because it learns from all banks at once. All models are scored on
+exactly the same windows, and all work on logs, so changes are percentage changes.
+
+| Model | What it does |
+|---|---|
+| ARIMA | Fits three standard forms to quarterly growth and keeps the one with the lowest AICc |
+| ARIMA + economic data | Adds the two economic series that best tracked that bank's past growth |
+| Regime switching | Growth moves between two hidden states with different averages and volatility |
+| Gradient boosting | One model for all 10 banks, using recent levels and all six economic series |
+| Last value | Repeats the latest quarter. A second benchmark, explained below |
+
+Scaling, series selection, model choice and tuning are redone inside every training window.
+Tests scramble everything after the forecast date and check that forecasts do not change.
+
+### Comparison
+
+MASE is the median across banks. "Beats" counts the banks where a model's MAE is lower.
+
+| Target, horizon | Model | MASE | Beats baseline | Beats last value |
+|---|---|--:|--:|--:|
+| Revenue, 1Q | Seasonal naive (baseline) | 1.40 | - | 1 of 10 |
+| Revenue, 1Q | Last value | 0.85 | 9 of 10 | - |
+| Revenue, 1Q | ARIMA | 0.90 | 9 of 10 | 4 of 10 |
+| Revenue, 1Q | ARIMA + economic data | 1.02 | 8 of 10 | 1 of 10 |
+| Revenue, 1Q | Regime switching | 0.85 | 10 of 10 | 4 of 10 |
+| Revenue, 1Q | Gradient boosting | 0.84 | 10 of 10 | 5 of 10 |
+| Revenue, 4Q | Seasonal naive (baseline) | 1.52 | - | same forecast |
+| Revenue, 4Q | Last value | 1.52 | same forecast | - |
+| Revenue, 4Q | ARIMA | 1.58 | 4 of 10 | 4 of 10 |
+| Revenue, 4Q | ARIMA + economic data | 1.68 | 0 of 10 | 0 of 10 |
+| Revenue, 4Q | Regime switching | 1.51 | 3 of 10 | 3 of 10 |
+| Revenue, 4Q | Gradient boosting | 1.47 | 4 of 10 | 4 of 10 |
+| Expense, 1Q | Seasonal naive (baseline) | 1.32 | - | 0 of 10 |
+| Expense, 1Q | Last value | 0.91 | 10 of 10 | - |
+| Expense, 1Q | ARIMA | 0.95 | 10 of 10 | 2 of 10 |
+| Expense, 1Q | ARIMA + economic data | 1.17 | 7 of 10 | 0 of 10 |
+| Expense, 1Q | Regime switching | 0.98 | 10 of 10 | 4 of 10 |
+| Expense, 1Q | Gradient boosting | 0.86 | 10 of 10 | 8 of 10 |
+| Expense, 4Q | Seasonal naive (baseline) | 1.38 | - | same forecast |
+| Expense, 4Q | Last value | 1.38 | same forecast | - |
+| Expense, 4Q | ARIMA | 1.54 | 2 of 10 | 2 of 10 |
+| Expense, 4Q | ARIMA + economic data | 1.74 | 0 of 10 | 0 of 10 |
+| Expense, 4Q | Regime switching | 1.53 | 3 of 10 | 3 of 10 |
+| Expense, 4Q | Gradient boosting | 1.48 | 5 of 10 | 5 of 10 |
+
+- **One quarter ahead, every model has a lower median MASE than the baseline.** Most of that is
+  fresher data: the baseline uses a figure from a year before the target, the models see the
+  latest quarter.
+- **Simply repeating the last value is hard to beat.** Only boosting has a lower median MAE than
+  it, by 4% for revenue and 8% for expense. That is too small and uneven to call a clear win.
+- **Four quarters ahead, no model beats the baseline at more than half the banks.** At that
+  horizon the baseline is the latest quarter. Boosting and regime switching have a slightly
+  lower median MASE for revenue, but a higher MAE at most banks.
+- **Economic data made ARIMA worse** in all four cases. A likely reason is that two extra
+  coefficients are a lot to estimate from as few as 20 quarters.
+- **No model saw 2008-09 or 2020 coming**, and none predicts mergers or one-off charges.
+
+Results per bank are in [results/metrics.csv](results/metrics.csv).
+
+### What drives the boosting model
+
+![Average absolute SHAP values](results/plots/shap_importance.png)
+
+The latest quarter relative to the bank's recent level matters most in all four models. Economic
+data matters more four quarters ahead than one. SHAP describes what the model uses, not what
+causes revenue or expenses to change.
+
+### Structural breaks
+
+[results/structural_breaks.csv](results/structural_breaks.csv) tests whether average growth
+changed at 2008 Q4, at 2020 Q1, or at an unknown date. After correcting for testing 20 series,
+one of 60 tests is significant: Wells Fargo's expense growth slowed from 2020 Q1. One-off quarters
+make growth noisy, so these tests can easily miss real breaks. They use the whole history, so
+they only describe the data and never feed a forecast.
+
 ## Limitations
 
 - FDIC data covers the insured bank, not the whole holding company. JPMorgan Chase Bank is not
@@ -153,3 +235,6 @@ How to read these:
   [docs/jump_review.md](docs/jump_review.md).
 - October 2025 CPI and unemployment do not exist in the source. That quarter is the average of
   the two months that do.
+- The early windows are short. Boosting tunes on one year of data and starts with few examples.
+- The regime model failed to find two stable regimes in 95 of 1,580 fits. It then uses average
+  past growth instead.

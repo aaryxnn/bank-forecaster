@@ -93,6 +93,19 @@ def cpi_inflation(cpi: pd.DataFrame) -> pd.DataFrame:
     return (quarterly / quarterly.shift(4) - 1) * 100
 
 
+def as_of(macro: pd.DataFrame, date: pd.Timestamp) -> pd.DataFrame:
+    """The economic data exactly as it looked on a date: quarters by series.
+
+    For each quarter this keeps the newest value published on or before the date. If a
+    figure was late (GDP for 2025 Q3 and Q4), the last published quarter stands in for it.
+    """
+    known = macro[macro["available_on"] <= date].sort_values("available_on")
+    latest = known.drop_duplicates(["series", "quarter_end"], keep="last")
+    table = latest.pivot(index="quarter_end", columns="series", values="value")
+    table.index = pd.PeriodIndex(table.index, freq="Q")
+    return table.ffill()
+
+
 def build_macro() -> pd.DataFrame:
     unemployment = monthly_to_quarterly(read_vintages("rucQvMd"), min_months=2)
     df = pd.concat(

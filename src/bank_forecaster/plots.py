@@ -41,3 +41,27 @@ def plot_forecasts(data: pd.DataFrame, path: Path) -> None:
     figure.tight_layout(rect=(0, 0, 1, 0.985))
     figure.savefig(path, dpi=110)
     plt.close(figure)
+
+
+def plot_shap(importance: pd.DataFrame, path: Path) -> None:
+    """Average absolute SHAP value of each feature, for each target and horizon."""
+    figure, axes = plt.subplots(2, 2, figsize=(12, 9), sharex=True)
+    for axis, (target, horizon) in zip(axes.flat, importance.columns, strict=True):
+        values = importance[target, horizon].sort_values()
+        axis.barh(values.index.str.replace("_", " "), values, color=BLUE, height=0.6)
+        ahead = "1 quarter" if horizon == 1 else f"{horizon} quarters"
+        axis.set_title(f"{target.capitalize()}, {ahead} ahead", loc="left", fontsize=11, color=INK)
+        axis.grid(axis="x", color="#e5e5e5", linewidth=0.8)
+        axis.set_axisbelow(True)
+        axis.tick_params(colors=GRAY, length=0)
+        axis.spines[["top", "right", "bottom"]].set_visible(False)
+    figure.suptitle(
+        "What moves the gradient boosting forecast\n"
+        "Average absolute SHAP value in the latest model. 0.01 is about 1% of a bank's base level.",
+        x=0.01,
+        ha="left",
+        color=INK,
+    )
+    figure.tight_layout(rect=(0, 0, 1, 0.98))
+    figure.savefig(path, dpi=110)
+    plt.close(figure)

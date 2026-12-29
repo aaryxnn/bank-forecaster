@@ -1,7 +1,8 @@
 import pandas as pd
 import pytest
 
-from bank_forecaster.backtest import MIN_TRAIN, backtest, run, score, seasonal_naive
+from bank_forecaster.backtest import MIN_TRAIN, backtest, run, score
+from bank_forecaster.models import seasonal_naive
 
 
 def quarterly(values) -> pd.Series:
@@ -84,3 +85,9 @@ def test_all_models_get_identical_windows_and_dates():
     first = result.iloc[0]
     assert first["origin"] == pd.Period("2006Q4")
     assert first["forecast_date"] == pd.Timestamp("2007-02-28")
+
+
+def test_backtest_rejects_a_model_that_returns_a_blank_forecast():
+    series = pd.Series(range(1, 31), index=pd.period_range("2002Q1", periods=30, freq="Q"))
+    with pytest.raises(ValueError, match="no forecast"):
+        backtest(series, lambda train, horizon: float("nan"), 1)

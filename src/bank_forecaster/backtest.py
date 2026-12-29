@@ -7,13 +7,17 @@ A model never sees a quarter later than the one it forecasts from.
 """
 
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 import pandas as pd
+from joblib import Parallel, delayed
 
+from bank_forecaster.boosting import explain, forecast_windows
 from bank_forecaster.db import get_engine
 from bank_forecaster.fdic import available_on
-from bank_forecaster.plots import plot_forecasts
+from bank_forecaster.models import arima, arima_macro, last_value, markov, seasonal_naive
+from bank_forecaster.plots import plot_forecasts, plot_shap
 
 START = "2002-01-01"  # see docs/jump_review.md
 MIN_TRAIN = 20  # five years, so that 2008-09 is inside the test period
@@ -22,11 +26,6 @@ RESULTS = Path("results")
 
 # A model takes the history so far and a horizon, and returns one number.
 Model = Callable[[pd.Series, int], float]
-
-
-def seasonal_naive(train: pd.Series, horizon: int) -> float:
-    """Forecast = the same quarter one year before the target. Works for horizons 1 to 4."""
-    return train.iloc[horizon - 5]
 
 
 def backtest(series: pd.Series, model: Model, horizon: int) -> pd.DataFrame:
@@ -49,7 +48,11 @@ def backtest(series: pd.Series, model: Model, horizon: int) -> pd.DataFrame:
                 "scale": train.diff(4).abs().mean(),
             }
         )
-    return pd.DataFrame(rows)
+    result = pd.DataFrame(rows)
+    # pandas skips blanks when averaging, which would quietly drop a model's hardest windows.
+    if result["forecast"].isna().any():
+        raise ValueError("The model returned no forecast for some windows")
+    return result
 
 
 def score(forecasts: pd.DataFrame) -> pd.Series:
@@ -78,35 +81,94 @@ def load_targets() -> pd.DataFrame:
 
 def run(targets: pd.DataFrame, models: dict[str, Model]) -> pd.DataFrame:
     """Every model, bank, target and horizon, all on the same windows."""
-    results = []
-    for bank, data in targets.groupby("bank"):
-        for target in ("revenue", "expense"):
-            series = data.set_index("quarter")[target]
-            for horizon in HORIZONS:
-                for name, model in models.items():
-                    result = backtest(series, model, horizon)
-                    labels = {"model": name, "bank": bank, "target": target, "horizon": horizon}
-                    results.append(result.assign(**labels))
-    df = pd.concat(results, ignore_index=True)
+    tasks = [
+        (series.set_index("quarter")[target], name, bank, target, horizon)
+        for bank, series in targets.groupby("bank")
+        for target in ("revenue", "expense")
+        for horizon in HORIZONS
+        for name in models
+    ]
+    results = Parallel(n_jobs=-2)(  # all processor cores but one
+        delayed(backtest)(series, models[name], horizon) for series, name, _, _, horizon in tasks
+    )
+    df = pd.concat(
+        [
+            result.assign(model=name, bank=bank, target=target, horizon=horizon)
+            for result, (_, name, bank, target, horizon) in zip(results, tasks, strict=True)
+        ],
+        ignore_index=True,
+    )
     df["forecast_date"] = available_on(pd.PeriodIndex(df["origin"]))
     keys = ["model", "bank", "target", "horizon", "origin", "forecast_date", "quarter"]
     return df[keys + ["forecast", "actual", "scale"]]
 
 
+def load_macro() -> pd.DataFrame:
+    return pd.read_sql(
+        "SELECT * FROM macro_series", get_engine(), parse_dates=["quarter_end", "available_on"]
+    )
+
+
+def compare(metrics: pd.DataFrame) -> pd.DataFrame:
+    """Each model against the baseline and against simply repeating the last value."""
+    keys = ["bank", "target", "horizon"]
+    df = metrics.copy()
+    for name in ("seasonal_naive", "last_value"):
+        reference = metrics[metrics["model"] == name].set_index(keys)["mae"].rename("reference")
+        ratio = df["mae"] / df.join(reference, on=keys)["reference"]
+        df[f"mae_vs_{name}"] = ratio
+        df[f"beats_{name}"] = ratio < 1
+    return (
+        df.groupby(["target", "horizon", "model"])
+        .agg(
+            median_mase=("mase", "median"),
+            mae_vs_seasonal_naive=("mae_vs_seasonal_naive", "median"),
+            banks_beating_seasonal_naive=("beats_seasonal_naive", "sum"),
+            mae_vs_last_value=("mae_vs_last_value", "median"),
+            banks_beating_last_value=("beats_last_value", "sum"),
+        )
+        .reset_index()
+    )
+
+
 def main() -> None:
-    forecasts = run(load_targets(), {"seasonal_naive": seasonal_naive})
+    targets, macro = load_targets(), load_macro()
+    models = {
+        "seasonal_naive": seasonal_naive,
+        "last_value": last_value,
+        "arima": arima,
+        "arima_macro": partial(arima_macro, macro=macro),
+        "markov": markov,
+    }
+    forecasts = run(targets, models)
+    windows = forecasts[forecasts["model"] == "seasonal_naive"].assign(model="boosting")
+    boosted = forecast_windows(targets, macro, windows)
+    forecasts = pd.concat([forecasts, boosted], ignore_index=True)
+
     groups = forecasts.groupby(["model", "bank", "target", "horizon"])
     metrics = groups[["forecast", "actual", "scale"]].apply(score).reset_index()
     metrics["n"] = metrics["n"].astype(int)
+    comparison = compare(metrics)
+    importance = pd.DataFrame(
+        {
+            (target, horizon): explain(targets, macro, target, horizon)
+            for target in ("revenue", "expense")
+            for horizon in HORIZONS
+        }
+    )
 
     (RESULTS / "plots").mkdir(parents=True, exist_ok=True)
-    forecasts.to_csv(RESULTS / "forecasts.csv", index=False, float_format="%.3f")
-    metrics.to_csv(RESULTS / "metrics.csv", index=False, float_format="%.3f")
-    for (model, target, horizon), data in forecasts.groupby(["model", "target", "horizon"]):
+    options = {"index": False, "float_format": "%.3f"}
+    forecasts.to_csv(RESULTS / "forecasts.csv", **options)
+    metrics.to_csv(RESULTS / "metrics.csv", **options)
+    comparison.to_csv(RESULTS / "comparison.csv", **options)
+    importance.to_csv(RESULTS / "shap_importance.csv", float_format="%.5f")
+    plot_shap(importance, RESULTS / "plots" / "shap_importance.png")
+    plotted = forecasts[forecasts["model"].isin(["seasonal_naive", "boosting"])]
+    for (model, target, horizon), data in plotted.groupby(["model", "target", "horizon"]):
         plot_forecasts(data, RESULTS / "plots" / f"{model}_{target}_h{horizon}.png")
 
-    print("MAE and RMSE are in millions of dollars\n")
-    print(metrics.round(2).to_string(index=False))
+    print(comparison.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":
