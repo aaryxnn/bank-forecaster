@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Quarterly revenue and expense forecasts for 10 large US banks"
 requires-python = ">=3.11"
 dependencies = [
+    "mapie==1.6.0",
     "matplotlib==3.11.2",
     "openpyxl==3.1.5",
     "pandas==3.1.2",

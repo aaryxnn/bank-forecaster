@@ -2,10 +2,13 @@
 
 Forecasts quarterly revenue and expenses for 10 large US banks.
 
-**Status:** the data, backtester, baseline and four forecasting models are finished. There are no
-uncertainty intervals yet. **Main result:** one quarter ahead, every model improves on the
-seasonal naive baseline, but only gradient boosting edges past simply repeating the last quarter.
-Four quarters ahead, no model beats the baseline at more than half the banks.
+**Main results**
+
+- One quarter ahead, every model improves on the seasonal naive baseline, but only gradient
+  boosting edges past simply repeating the last quarter.
+- Four quarters ahead, no model beats the baseline at more than half the banks.
+- 90% prediction intervals contain the real value 89% to 93% of the time overall, but as little
+  as 65% in 2008-09.
 
 - Revenue = net interest income + noninterest income
 - Expense = noninterest expense
@@ -29,6 +32,7 @@ python -m bank_forecaster.load      # downloads and stores everything
 python -m bank_forecaster.quality   # prints the data-quality report
 python -m bank_forecaster.backtest  # every model and plot, about 6 minutes on 14 cores
 python -m bank_forecaster.breaks    # structural-break tests
+python -m bank_forecaster.intervals # 90% intervals, about 7 minutes on 14 cores
 pytest                              # needs the database running
 ```
 
@@ -219,6 +223,71 @@ one of 60 tests is significant: Wells Fargo's expense growth slowed from 2020 Q1
 make growth noisy, so these tests can easily miss real breaks. They use the whole history, so
 they only describe the data and never feed a forecast.
 
+## Prediction intervals
+
+Each 90% interval should contain the real value 90% of the time. Three methods put an interval
+around an ARIMA forecast, on the same windows as the models above:
+
+| Method | How it sets the width |
+|---|---|
+| Normal | ARIMA's own interval, which assumes normally distributed errors |
+| EnbPI | MAPIE method. Uses past errors on quarters that were held out of the fit |
+| ACI | MAPIE method. Like EnbPI, but each miss widens the next intervals and each hit narrows them |
+
+`ARIMARegressor` gives statsmodels' ARIMA the `fit(X, y)` and `predict(X)` form MAPIE needs. MAPIE
+fits on random subsets of rows, but ARIMA needs its data in order. The wrapper solves this by
+blanking the held-out quarters when it estimates parameters, then forecasting from the real
+history up to the forecast date. It uses one fixed form, ARIMA(0,1,1) with a trend.
+
+### Coverage and width
+
+Width is a percentage of the forecast, averaged over all intervals.
+
+| Target, horizon | Period | Intervals | Coverage: Normal | EnbPI | ACI | Width: Normal | EnbPI | ACI |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| Revenue, 1Q | All | 790 | 93% | 92% | 92% | 42% | 40% | 41% |
+| Revenue, 1Q | 2008-09 | 80 | 74% | 82% | 84% | 47% | 65% | 74% |
+| Revenue, 1Q | 2020 | 40 | 92% | 95% | 82% | 39% | 31% | 29% |
+| Revenue, 4Q | All | 760 | 89% | 89% | 89% | 58% | 60% | 57% |
+| Revenue, 4Q | 2008-09 | 80 | 65% | 70% | 74% | 55% | 69% | 77% |
+| Revenue, 4Q | 2020 | 40 | 85% | 80% | 75% | 55% | 55% | 43% |
+| Expense, 1Q | All | 790 | 93% | 92% | 92% | 49% | 43% | 43% |
+| Expense, 1Q | 2008-09 | 80 | 82% | 86% | 89% | 52% | 58% | 69% |
+| Expense, 1Q | 2020 | 40 | 92% | 92% | 92% | 46% | 34% | 31% |
+| Expense, 4Q | All | 760 | 90% | 90% | 90% | 61% | 62% | 59% |
+| Expense, 4Q | 2008-09 | 80 | 78% | 88% | 89% | 56% | 79% | 81% |
+| Expense, 4Q | 2020 | 40 | 90% | 90% | 90% | 58% | 57% | 47% |
+
+![90% intervals for revenue one quarter ahead](results/plots/interval_aci_revenue_h1.png)
+
+- **Overall, all three methods come close to 90%.** The conformal methods do not clearly beat
+  ARIMA's simple interval, which is about as wide.
+- **In 2008-09, coverage fell when it mattered most.** For revenue four quarters ahead it was
+  65% to 74%. The conformal methods covered more than the normal interval, partly by being wider.
+- **In 2020, ACI had the lowest coverage for revenue.** Calm years had narrowed its intervals.
+- **The intervals are wide:** 40% to 62% of the forecast on average.
+- **The crisis figures are rough.** 2020 has 40 intervals per row, and banks tend to miss together,
+  so they hold less evidence than 40 independent results. Some misses are mergers, not the crisis.
+
+Results per bank are in [results/coverage_by_bank.csv](results/coverage_by_bank.csv).
+
+### Why standard conformal prediction does not fit this data
+
+Standard conformal prediction guarantees 90% coverage if the data is **exchangeable**: shuffling
+the order of the observations must not change their joint distribution. Past errors are then a
+fair sample of the next error. That fails here for four reasons:
+
+- **Order matters.** Each quarter depends on the one before, and errors four quarters ahead
+  overlap in time.
+- **The size of errors changes.** Errors from 2005 say little about errors in 2008.
+- **The banks themselves change** through growth and mergers.
+- **Only the past is available.** Calibration errors always come before the forecast, so they are
+  never a random draw from the same period.
+
+EnbPI and ACI are built for time series, but they do not restore that guarantee. EnbPI relies on
+errors behaving similarly over time. ACI targets 90% on average over a long run, not in any given
+year. The 2008-09 rows show the difference.
+
 ## Limitations
 
 - FDIC data covers the insured bank, not the whole holding company. JPMorgan Chase Bank is not
@@ -238,3 +307,5 @@ they only describe the data and never feed a forecast.
 - The early windows are short. Boosting tunes on one year of data and starts with few examples.
 - The regime model failed to find two stable regimes in 95 of 1,580 fits. It then uses average
   past growth instead.
+- The first intervals are calibrated on only 16 to 19 past errors.
+- ACI's step size (0.01) was chosen before seeing the results and was not tuned.

@@ -1,0 +1,481 @@
+bank,target,horizon,method,n,coverage,average_width,average_width_pct,period
+Bank of America,expense,1,aci,79,0.937,2119.486,21.479,all
+Bank of America,expense,1,arima_normal,79,0.937,2089.432,20.930,all
+Bank of America,expense,1,enbpi,79,0.937,2166.085,21.930,all
+Bank of America,expense,4,aci,76,0.921,3348.113,32.320,all
+Bank of America,expense,4,arima_normal,76,0.868,3208.143,30.843,all
+Bank of America,expense,4,enbpi,76,0.908,3460.960,33.370,all
+Bank of America,revenue,1,aci,79,0.911,8327.169,48.454,all
+Bank of America,revenue,1,arima_normal,79,0.886,6442.608,36.811,all
+Bank of America,revenue,1,enbpi,79,0.937,7581.397,43.988,all
+Bank of America,revenue,4,aci,76,0.921,9983.026,56.083,all
+Bank of America,revenue,4,arima_normal,76,0.895,9273.031,51.598,all
+Bank of America,revenue,4,enbpi,76,0.974,10347.760,57.965,all
+Citibank,expense,1,aci,79,0.949,4844.845,57.727,all
+Citibank,expense,1,arima_normal,79,0.975,5569.252,65.882,all
+Citibank,expense,1,enbpi,79,0.962,4903.669,58.159,all
+Citibank,expense,4,aci,76,0.934,5793.522,69.801,all
+Citibank,expense,4,arima_normal,76,0.974,6038.541,69.815,all
+Citibank,expense,4,enbpi,76,0.947,6535.849,79.820,all
+Citibank,revenue,1,aci,79,0.949,8199.728,66.982,all
+Citibank,revenue,1,arima_normal,79,0.975,10131.057,76.121,all
+Citibank,revenue,1,enbpi,79,0.937,7745.184,60.830,all
+Citibank,revenue,4,aci,76,0.934,8023.637,67.022,all
+Citibank,revenue,4,arima_normal,76,1.000,10432.348,78.796,all
+Citibank,revenue,4,enbpi,76,0.921,7751.762,68.670,all
+Fifth Third,expense,1,aci,79,0.949,426.758,43.263,all
+Fifth Third,expense,1,arima_normal,79,0.911,403.246,39.470,all
+Fifth Third,expense,1,enbpi,79,0.949,481.463,48.270,all
+Fifth Third,expense,4,aci,76,0.855,482.637,46.085,all
+Fifth Third,expense,4,arima_normal,76,0.829,488.918,45.526,all
+Fifth Third,expense,4,enbpi,76,0.829,493.300,47.116,all
+Fifth Third,revenue,1,aci,79,0.899,1001.778,56.685,all
+Fifth Third,revenue,1,arima_normal,79,0.911,992.846,53.300,all
+Fifth Third,revenue,1,enbpi,79,0.861,829.094,45.827,all
+Fifth Third,revenue,4,aci,76,0.868,986.335,53.273,all
+Fifth Third,revenue,4,arima_normal,76,0.868,1259.889,66.328,all
+Fifth Third,revenue,4,enbpi,76,0.868,1014.170,54.483,all
+Huntington,expense,1,aci,79,0.911,485.383,86.677,all
+Huntington,expense,1,arima_normal,79,0.937,711.378,120.206,all
+Huntington,expense,1,enbpi,79,0.899,405.026,69.835,all
+Huntington,expense,4,aci,76,0.855,401.126,67.777,all
+Huntington,expense,4,arima_normal,76,0.921,735.215,122.906,all
+Huntington,expense,4,enbpi,76,0.829,372.396,62.895,all
+Huntington,revenue,1,aci,79,0.911,381.851,45.734,all
+Huntington,revenue,1,arima_normal,79,0.937,456.743,45.778,all
+Huntington,revenue,1,enbpi,79,0.937,447.426,51.592,all
+Huntington,revenue,4,aci,76,0.855,569.717,56.698,all
+Huntington,revenue,4,arima_normal,76,0.842,568.106,55.924,all
+Huntington,revenue,4,enbpi,76,0.829,566.353,54.643,all
+JPMorgan Chase,expense,1,aci,79,0.962,5506.272,39.195,all
+JPMorgan Chase,expense,1,arima_normal,79,0.975,5972.674,41.174,all
+JPMorgan Chase,expense,1,enbpi,79,0.987,6184.790,43.554,all
+JPMorgan Chase,expense,4,aci,76,0.974,7570.919,51.209,all
+JPMorgan Chase,expense,4,arima_normal,76,0.974,8083.092,53.359,all
+JPMorgan Chase,expense,4,enbpi,76,0.974,8606.485,57.615,all
+JPMorgan Chase,revenue,1,aci,79,0.962,9439.408,41.188,all
+JPMorgan Chase,revenue,1,arima_normal,79,0.987,9948.402,42.198,all
+JPMorgan Chase,revenue,1,enbpi,79,0.975,10330.093,44.354,all
+JPMorgan Chase,revenue,4,aci,76,0.961,14223.545,59.001,all
+JPMorgan Chase,revenue,4,arima_normal,76,0.961,14946.608,59.463,all
+JPMorgan Chase,revenue,4,enbpi,76,0.961,16024.621,64.831,all
+PNC,expense,1,aci,79,0.899,754.433,31.466,all
+PNC,expense,1,arima_normal,79,0.924,906.031,36.069,all
+PNC,expense,1,enbpi,79,0.873,759.788,31.193,all
+PNC,expense,4,aci,76,0.921,1660.748,64.648,all
+PNC,expense,4,arima_normal,76,0.934,1709.578,64.166,all
+PNC,expense,4,enbpi,76,0.921,1647.043,63.706,all
+PNC,revenue,1,aci,79,0.911,898.600,25.094,all
+PNC,revenue,1,arima_normal,79,0.949,1427.872,36.328,all
+PNC,revenue,1,enbpi,79,0.899,909.577,25.035,all
+PNC,revenue,4,aci,76,0.895,2944.416,74.475,all
+PNC,revenue,4,arima_normal,76,0.882,2823.542,67.477,all
+PNC,revenue,4,enbpi,76,0.868,2742.791,68.490,all
+TD Bank,expense,1,aci,79,0.911,745.787,65.061,all
+TD Bank,expense,1,arima_normal,79,0.949,1025.746,80.529,all
+TD Bank,expense,1,enbpi,79,0.937,834.556,69.947,all
+TD Bank,expense,4,aci,76,0.921,1443.240,110.624,all
+TD Bank,expense,4,arima_normal,76,0.908,1435.589,99.892,all
+TD Bank,expense,4,enbpi,76,0.934,1721.737,126.408,all
+TD Bank,revenue,1,aci,79,0.924,910.558,61.482,all
+TD Bank,revenue,1,arima_normal,79,0.949,1342.449,74.241,all
+TD Bank,revenue,1,enbpi,79,0.937,1055.170,67.036,all
+TD Bank,revenue,4,aci,76,0.921,1695.491,97.262,all
+TD Bank,revenue,4,arima_normal,76,0.908,1864.951,92.898,all
+TD Bank,revenue,4,enbpi,76,0.921,2202.616,116.783,all
+Truist,expense,1,aci,79,0.886,744.875,34.988,all
+Truist,expense,1,arima_normal,79,0.886,833.183,38.421,all
+Truist,expense,1,enbpi,79,0.835,735.564,35.001,all
+Truist,expense,4,aci,76,0.789,1406.664,55.021,all
+Truist,expense,4,arima_normal,76,0.776,1148.979,46.854,all
+Truist,expense,4,enbpi,76,0.789,1090.850,48.035,all
+Truist,revenue,1,aci,79,0.911,740.267,24.007,all
+Truist,revenue,1,arima_normal,79,0.886,708.273,21.488,all
+Truist,revenue,1,enbpi,79,0.924,764.627,24.540,all
+Truist,revenue,4,aci,76,0.789,1332.925,37.988,all
+Truist,revenue,4,arima_normal,76,0.803,1387.600,37.257,all
+Truist,revenue,4,enbpi,76,0.816,1239.729,36.179,all
+U.S. Bank,expense,1,aci,79,0.924,670.475,23.945,all
+U.S. Bank,expense,1,arima_normal,79,0.937,670.138,22.779,all
+U.S. Bank,expense,1,enbpi,79,0.949,730.326,25.809,all
+U.S. Bank,expense,4,aci,76,0.868,799.499,27.496,all
+U.S. Bank,expense,4,arima_normal,76,0.842,775.851,25.530,all
+U.S. Bank,expense,4,enbpi,76,0.895,860.005,29.139,all
+U.S. Bank,revenue,1,aci,79,0.886,572.697,10.775,all
+U.S. Bank,revenue,1,arima_normal,79,0.886,566.601,10.479,all
+U.S. Bank,revenue,1,enbpi,79,0.848,529.459,9.903,all
+U.S. Bank,revenue,4,aci,76,0.816,845.199,15.501,all
+U.S. Bank,revenue,4,arima_normal,76,0.789,781.007,14.119,all
+U.S. Bank,revenue,4,enbpi,76,0.789,782.852,14.259,all
+Wells Fargo,expense,1,aci,79,0.886,2768.266,27.814,all
+Wells Fargo,expense,1,arima_normal,79,0.886,2743.706,27.386,all
+Wells Fargo,expense,1,enbpi,79,0.886,2631.539,26.421,all
+Wells Fargo,expense,4,aci,76,0.947,6895.893,63.554,all
+Wells Fargo,expense,4,arima_normal,76,0.921,6186.912,55.601,all
+Wells Fargo,expense,4,enbpi,76,1.000,8136.068,73.849,all
+Wells Fargo,revenue,1,aci,79,0.962,4665.619,28.337,all
+Wells Fargo,revenue,1,arima_normal,79,0.911,4617.009,27.352,all
+Wells Fargo,revenue,1,enbpi,79,0.937,5152.421,31.004,all
+Wells Fargo,revenue,4,aci,76,0.921,10072.213,55.006,all
+Wells Fargo,revenue,4,arima_normal,76,0.921,11302.785,60.228,all
+Wells Fargo,revenue,4,enbpi,76,0.987,11446.555,62.453,all
+Bank of America,expense,1,aci,8,0.875,2070.996,27.209,2008-09
+Bank of America,expense,1,arima_normal,8,0.875,1604.493,20.988,2008-09
+Bank of America,expense,1,enbpi,8,0.875,2080.076,27.343,2008-09
+Bank of America,expense,4,aci,8,1.000,2638.080,34.293,2008-09
+Bank of America,expense,4,arima_normal,8,0.875,2429.455,31.612,2008-09
+Bank of America,expense,4,enbpi,8,1.000,2695.603,35.051,2008-09
+Bank of America,revenue,1,aci,8,0.500,8207.614,57.517,2008-09
+Bank of America,revenue,1,arima_normal,8,0.250,5341.194,37.649,2008-09
+Bank of America,revenue,1,enbpi,8,0.750,6659.160,48.759,2008-09
+Bank of America,revenue,4,aci,8,1.000,9239.115,70.666,2008-09
+Bank of America,revenue,4,arima_normal,8,0.750,7596.324,57.937,2008-09
+Bank of America,revenue,4,enbpi,8,1.000,9138.370,70.251,2008-09
+Citibank,expense,1,aci,8,0.875,7067.959,84.905,2008-09
+Citibank,expense,1,arima_normal,8,0.875,6331.208,77.182,2008-09
+Citibank,expense,1,enbpi,8,0.875,5868.055,70.823,2008-09
+Citibank,expense,4,aci,8,1.000,14179.103,181.687,2008-09
+Citibank,expense,4,arima_normal,8,0.875,6102.549,76.546,2008-09
+Citibank,expense,4,enbpi,8,1.000,14010.972,179.507,2008-09
+Citibank,revenue,1,aci,8,1.000,17996.767,183.482,2008-09
+Citibank,revenue,1,arima_normal,8,1.000,9847.930,100.556,2008-09
+Citibank,revenue,1,enbpi,8,1.000,15477.704,159.206,2008-09
+Citibank,revenue,4,aci,8,0.875,15518.227,161.241,2008-09
+Citibank,revenue,4,arima_normal,8,1.000,9505.396,97.841,2008-09
+Citibank,revenue,4,enbpi,8,0.875,12644.742,129.728,2008-09
+Fifth Third,expense,1,aci,8,0.750,350.509,55.208,2008-09
+Fifth Third,expense,1,arima_normal,8,0.500,253.783,39.952,2008-09
+Fifth Third,expense,1,enbpi,8,0.750,358.061,56.378,2008-09
+Fifth Third,expense,4,aci,8,0.750,327.902,52.332,2008-09
+Fifth Third,expense,4,arima_normal,8,0.625,249.267,39.545,2008-09
+Fifth Third,expense,4,enbpi,8,0.750,341.716,54.579,2008-09
+Fifth Third,revenue,1,aci,8,0.750,1004.614,78.040,2008-09
+Fifth Third,revenue,1,arima_normal,8,0.625,591.591,43.876,2008-09
+Fifth Third,revenue,1,enbpi,8,0.625,610.263,49.389,2008-09
+Fifth Third,revenue,4,aci,8,0.375,493.675,50.238,2008-09
+Fifth Third,revenue,4,arima_normal,8,0.375,441.491,46.209,2008-09
+Fifth Third,revenue,4,enbpi,8,0.500,505.290,51.486,2008-09
+Huntington,expense,1,aci,8,0.875,813.668,167.039,2008-09
+Huntington,expense,1,arima_normal,8,0.750,568.514,125.239,2008-09
+Huntington,expense,1,enbpi,8,0.750,467.835,103.860,2008-09
+Huntington,expense,4,aci,8,0.750,259.882,93.981,2008-09
+Huntington,expense,4,arima_normal,8,0.750,265.169,95.664,2008-09
+Huntington,expense,4,enbpi,8,0.750,199.676,74.033,2008-09
+Huntington,revenue,1,aci,8,1.000,543.261,102.923,2008-09
+Huntington,revenue,1,arima_normal,8,0.875,320.421,60.692,2008-09
+Huntington,revenue,1,enbpi,8,1.000,496.195,94.193,2008-09
+Huntington,revenue,4,aci,8,0.750,379.815,79.705,2008-09
+Huntington,revenue,4,arima_normal,8,0.625,309.806,64.702,2008-09
+Huntington,revenue,4,enbpi,8,0.625,271.181,56.779,2008-09
+JPMorgan Chase,expense,1,aci,8,1.000,5102.831,50.132,2008-09
+JPMorgan Chase,expense,1,arima_normal,8,1.000,4553.629,44.622,2008-09
+JPMorgan Chase,expense,1,enbpi,8,1.000,5347.088,52.617,2008-09
+JPMorgan Chase,expense,4,aci,8,1.000,7211.960,70.155,2008-09
+JPMorgan Chase,expense,4,arima_normal,8,1.000,6545.233,63.889,2008-09
+JPMorgan Chase,expense,4,enbpi,8,1.000,7431.776,72.317,2008-09
+JPMorgan Chase,revenue,1,aci,8,0.875,8841.869,50.872,2008-09
+JPMorgan Chase,revenue,1,arima_normal,8,1.000,8941.508,50.257,2008-09
+JPMorgan Chase,revenue,1,enbpi,8,0.875,10079.395,57.514,2008-09
+JPMorgan Chase,revenue,4,aci,8,1.000,16417.146,92.768,2008-09
+JPMorgan Chase,revenue,4,arima_normal,8,1.000,11767.226,66.328,2008-09
+JPMorgan Chase,revenue,4,enbpi,8,1.000,16325.319,92.100,2008-09
+PNC,expense,1,aci,8,0.750,343.736,36.293,2008-09
+PNC,expense,1,arima_normal,8,0.750,220.289,23.415,2008-09
+PNC,expense,1,enbpi,8,0.625,284.421,30.642,2008-09
+PNC,expense,4,aci,8,0.750,399.455,45.874,2008-09
+PNC,expense,4,arima_normal,8,0.750,358.543,40.828,2008-09
+PNC,expense,4,enbpi,8,0.750,393.772,45.306,2008-09
+PNC,revenue,1,aci,8,0.750,539.299,36.887,2008-09
+PNC,revenue,1,arima_normal,8,0.750,363.372,24.452,2008-09
+PNC,revenue,1,enbpi,8,0.750,494.187,33.732,2008-09
+PNC,revenue,4,aci,8,0.625,591.549,43.771,2008-09
+PNC,revenue,4,arima_normal,8,0.375,446.522,33.205,2008-09
+PNC,revenue,4,enbpi,8,0.250,503.045,37.626,2008-09
+TD Bank,expense,1,aci,8,0.875,1052.190,161.869,2008-09
+TD Bank,expense,1,arima_normal,8,0.750,631.898,100.007,2008-09
+TD Bank,expense,1,enbpi,8,0.875,864.906,135.222,2008-09
+TD Bank,expense,4,aci,8,0.625,828.547,170.029,2008-09
+TD Bank,expense,4,arima_normal,8,0.375,480.648,97.603,2008-09
+TD Bank,expense,4,enbpi,8,0.625,766.830,157.923,2008-09
+TD Bank,revenue,1,aci,8,0.875,1293.719,152.873,2008-09
+TD Bank,revenue,1,arima_normal,8,0.750,784.696,93.690,2008-09
+TD Bank,revenue,1,enbpi,8,0.875,1069.746,131.774,2008-09
+TD Bank,revenue,4,aci,8,0.625,1043.609,159.109,2008-09
+TD Bank,revenue,4,arima_normal,8,0.375,631.098,92.595,2008-09
+TD Bank,revenue,4,enbpi,8,0.625,924.404,146.230,2008-09
+Truist,expense,1,aci,8,1.000,365.742,40.126,2008-09
+Truist,expense,1,arima_normal,8,1.000,357.835,39.237,2008-09
+Truist,expense,1,enbpi,8,1.000,371.075,40.664,2008-09
+Truist,expense,4,aci,8,1.000,462.228,54.392,2008-09
+Truist,expense,4,arima_normal,8,1.000,362.917,41.678,2008-09
+Truist,expense,4,enbpi,8,1.000,456.877,53.937,2008-09
+Truist,revenue,1,aci,8,1.000,477.471,27.468,2008-09
+Truist,revenue,1,arima_normal,8,1.000,371.692,21.378,2008-09
+Truist,revenue,1,enbpi,8,1.000,461.689,26.526,2008-09
+Truist,revenue,4,aci,8,1.000,625.369,35.802,2008-09
+Truist,revenue,4,arima_normal,8,0.875,528.872,30.083,2008-09
+Truist,revenue,4,enbpi,8,1.000,560.991,32.126,2008-09
+U.S. Bank,expense,1,aci,8,1.000,667.466,37.424,2008-09
+U.S. Bank,expense,1,arima_normal,8,0.875,454.975,25.451,2008-09
+U.S. Bank,expense,1,enbpi,8,1.000,652.448,36.615,2008-09
+U.S. Bank,expense,4,aci,8,1.000,635.902,37.466,2008-09
+U.S. Bank,expense,4,arima_normal,8,0.500,411.926,24.277,2008-09
+U.S. Bank,expense,4,enbpi,8,0.875,599.042,35.310,2008-09
+U.S. Bank,revenue,1,aci,8,0.750,502.674,12.903,2008-09
+U.S. Bank,revenue,1,arima_normal,8,0.750,392.928,10.146,2008-09
+U.S. Bank,revenue,1,enbpi,8,0.750,421.508,10.922,2008-09
+U.S. Bank,revenue,4,aci,8,0.250,537.340,14.075,2008-09
+U.S. Bank,revenue,4,arima_normal,8,0.250,413.980,10.840,2008-09
+U.S. Bank,revenue,4,enbpi,8,0.125,344.876,9.247,2008-09
+Wells Fargo,expense,1,aci,8,0.875,1624.783,30.590,2008-09
+Wells Fargo,expense,1,arima_normal,8,0.875,1405.366,26.432,2008-09
+Wells Fargo,expense,1,enbpi,8,0.875,1545.578,29.307,2008-09
+Wells Fargo,expense,4,aci,8,1.000,4180.119,73.938,2008-09
+Wells Fargo,expense,4,arima_normal,8,1.000,2979.109,52.861,2008-09
+Wells Fargo,expense,4,enbpi,8,1.000,4372.740,77.412,2008-09
+Wells Fargo,revenue,1,aci,8,0.875,3615.231,36.147,2008-09
+Wells Fargo,revenue,1,arima_normal,8,0.375,2577.452,25.912,2008-09
+Wells Fargo,revenue,1,enbpi,8,0.625,3648.429,36.739,2008-09
+Wells Fargo,revenue,4,aci,8,0.875,6096.724,63.798,2008-09
+Wells Fargo,revenue,4,arima_normal,8,0.875,4949.840,52.081,2008-09
+Wells Fargo,revenue,4,enbpi,8,1.000,6490.413,68.111,2008-09
+Bank of America,expense,1,aci,4,1.000,1686.015,17.406,2020
+Bank of America,expense,1,arima_normal,4,1.000,1982.455,20.467,2020
+Bank of America,expense,1,enbpi,4,1.000,1706.839,17.619,2020
+Bank of America,expense,4,aci,4,1.000,2990.434,31.231,2020
+Bank of America,expense,4,arima_normal,4,1.000,3058.684,31.946,2020
+Bank of America,expense,4,enbpi,4,1.000,3253.006,33.976,2020
+Bank of America,revenue,1,aci,4,1.000,8046.959,45.176,2020
+Bank of America,revenue,1,arima_normal,4,1.000,6274.565,35.293,2020
+Bank of America,revenue,1,enbpi,4,1.000,7123.324,40.072,2020
+Bank of America,revenue,4,aci,4,0.750,8586.305,42.870,2020
+Bank of America,revenue,4,arima_normal,4,0.750,9291.599,46.231,2020
+Bank of America,revenue,4,enbpi,4,0.750,10828.017,53.842,2020
+Citibank,expense,1,aci,4,1.000,3295.557,43.069,2020
+Citibank,expense,1,arima_normal,4,1.000,4578.059,59.808,2020
+Citibank,expense,1,enbpi,4,1.000,3723.590,48.651,2020
+Citibank,expense,4,aci,4,1.000,3525.415,45.548,2020
+Citibank,expense,4,arima_normal,4,1.000,5162.642,66.700,2020
+Citibank,expense,4,enbpi,4,1.000,4022.968,51.986,2020
+Citibank,revenue,1,aci,4,0.500,5346.618,34.093,2020
+Citibank,revenue,1,arima_normal,4,1.000,10350.669,65.989,2020
+Citibank,revenue,1,enbpi,4,1.000,7582.971,48.350,2020
+Citibank,revenue,4,aci,4,0.500,5526.554,34.500,2020
+Citibank,revenue,4,arima_normal,4,1.000,10730.271,66.986,2020
+Citibank,revenue,4,enbpi,4,0.500,5940.415,37.080,2020
+Fifth Third,expense,1,aci,4,1.000,383.754,32.747,2020
+Fifth Third,expense,1,arima_normal,4,1.000,431.004,36.776,2020
+Fifth Third,expense,1,enbpi,4,1.000,490.512,41.855,2020
+Fifth Third,expense,4,aci,4,1.000,495.879,43.246,2020
+Fifth Third,expense,4,arima_normal,4,1.000,529.437,46.179,2020
+Fifth Third,expense,4,enbpi,4,1.000,541.845,47.254,2020
+Fifth Third,revenue,1,aci,4,1.000,965.238,46.234,2020
+Fifth Third,revenue,1,arima_normal,4,1.000,1158.092,55.567,2020
+Fifth Third,revenue,1,enbpi,4,1.000,867.091,41.574,2020
+Fifth Third,revenue,4,aci,4,1.000,1086.657,51.554,2020
+Fifth Third,revenue,4,arima_normal,4,1.000,1402.982,66.591,2020
+Fifth Third,revenue,4,enbpi,4,1.000,1213.172,57.592,2020
+Huntington,expense,1,aci,4,1.000,337.568,53.130,2020
+Huntington,expense,1,arima_normal,4,1.000,685.750,107.941,2020
+Huntington,expense,1,enbpi,4,1.000,336.446,52.956,2020
+Huntington,expense,4,aci,4,1.000,365.740,57.725,2020
+Huntington,expense,4,arima_normal,4,1.000,699.631,110.445,2020
+Huntington,expense,4,enbpi,4,1.000,402.277,63.500,2020
+Huntington,revenue,1,aci,4,1.000,312.352,25.605,2020
+Huntington,revenue,1,arima_normal,4,1.000,491.333,40.269,2020
+Huntington,revenue,1,enbpi,4,1.000,347.675,28.492,2020
+Huntington,revenue,4,aci,4,1.000,644.020,50.979,2020
+Huntington,revenue,4,arima_normal,4,1.000,661.992,52.406,2020
+Huntington,revenue,4,enbpi,4,1.000,732.013,57.941,2020
+JPMorgan Chase,expense,1,aci,4,1.000,5042.726,31.533,2020
+JPMorgan Chase,expense,1,arima_normal,4,1.000,6251.083,39.086,2020
+JPMorgan Chase,expense,1,enbpi,4,1.000,5893.592,36.844,2020
+JPMorgan Chase,expense,4,aci,4,1.000,7179.659,45.217,2020
+JPMorgan Chase,expense,4,arima_normal,4,1.000,8021.967,50.501,2020
+JPMorgan Chase,expense,4,enbpi,4,1.000,7812.265,49.177,2020
+JPMorgan Chase,revenue,1,aci,4,1.000,9885.946,36.208,2020
+JPMorgan Chase,revenue,1,arima_normal,4,1.000,10255.934,37.564,2020
+JPMorgan Chase,revenue,1,enbpi,4,1.000,9916.152,36.318,2020
+JPMorgan Chase,revenue,4,aci,4,1.000,13152.588,47.616,2020
+JPMorgan Chase,revenue,4,arima_normal,4,1.000,15147.315,54.740,2020
+JPMorgan Chase,revenue,4,enbpi,4,1.000,15507.275,56.030,2020
+PNC,expense,1,aci,4,1.000,635.717,24.301,2020
+PNC,expense,1,arima_normal,4,1.000,924.850,35.363,2020
+PNC,expense,1,enbpi,4,1.000,673.300,25.734,2020
+PNC,expense,4,aci,4,1.000,1241.241,44.464,2020
+PNC,expense,4,arima_normal,4,1.000,1774.780,63.578,2020
+PNC,expense,4,enbpi,4,1.000,1351.630,48.422,2020
+PNC,revenue,1,aci,4,0.750,765.176,18.502,2020
+PNC,revenue,1,arima_normal,4,1.000,1459.817,35.291,2020
+PNC,revenue,1,enbpi,4,1.000,830.809,20.084,2020
+PNC,revenue,4,aci,4,1.000,1944.866,44.371,2020
+PNC,revenue,4,arima_normal,4,1.000,2972.058,67.812,2020
+PNC,revenue,4,enbpi,4,1.000,2293.252,52.318,2020
+TD Bank,expense,1,aci,4,1.000,456.336,34.376,2020
+TD Bank,expense,1,arima_normal,4,1.000,937.361,70.599,2020
+TD Bank,expense,1,enbpi,4,1.000,566.097,42.665,2020
+TD Bank,expense,4,aci,4,1.000,1135.416,80.215,2020
+TD Bank,expense,4,arima_normal,4,1.000,1346.152,95.070,2020
+TD Bank,expense,4,enbpi,4,1.000,1803.606,127.180,2020
+TD Bank,revenue,1,aci,4,0.750,524.341,23.641,2020
+TD Bank,revenue,1,arima_normal,4,1.000,1426.275,64.172,2020
+TD Bank,revenue,1,enbpi,4,1.000,689.364,31.064,2020
+TD Bank,revenue,4,aci,4,1.000,1644.589,65.955,2020
+TD Bank,revenue,4,arima_normal,4,1.000,2130.706,85.432,2020
+TD Bank,revenue,4,enbpi,4,1.000,2985.799,119.689,2020
+Truist,expense,1,aci,4,0.500,908.888,31.221,2020
+Truist,expense,1,arima_normal,4,0.500,1065.559,36.542,2020
+Truist,expense,1,enbpi,4,0.500,871.677,30.253,2020
+Truist,expense,4,aci,4,0.000,723.101,39.389,2020
+Truist,expense,4,arima_normal,4,0.000,707.204,38.522,2020
+Truist,expense,4,enbpi,4,0.000,758.930,41.321,2020
+Truist,revenue,1,aci,4,0.500,1119.739,23.001,2020
+Truist,revenue,1,arima_normal,4,0.500,1161.333,23.383,2020
+Truist,revenue,1,enbpi,4,0.750,1107.528,22.799,2020
+Truist,revenue,4,aci,4,0.000,988.116,31.773,2020
+Truist,revenue,4,arima_normal,4,0.000,931.788,29.931,2020
+Truist,revenue,4,enbpi,4,0.000,1051.242,33.756,2020
+U.S. Bank,expense,1,aci,4,1.000,646.155,19.403,2020
+U.S. Bank,expense,1,arima_normal,4,1.000,739.098,22.185,2020
+U.S. Bank,expense,1,enbpi,4,1.000,707.538,21.236,2020
+U.S. Bank,expense,4,aci,4,1.000,803.454,23.965,2020
+U.S. Bank,expense,4,arima_normal,4,1.000,852.961,25.443,2020
+U.S. Bank,expense,4,enbpi,4,1.000,888.494,26.502,2020
+U.S. Bank,revenue,1,aci,4,1.000,556.565,9.661,2020
+U.S. Bank,revenue,1,arima_normal,4,1.000,594.711,10.323,2020
+U.S. Bank,revenue,1,enbpi,4,1.000,539.922,9.371,2020
+U.S. Bank,revenue,4,aci,4,1.000,865.072,14.472,2020
+U.S. Bank,revenue,4,arima_normal,4,1.000,822.300,13.757,2020
+U.S. Bank,revenue,4,enbpi,4,1.000,863.687,14.448,2020
+Wells Fargo,expense,1,aci,4,0.750,3466.492,27.643,2020
+Wells Fargo,expense,1,arima_normal,4,0.750,3407.535,27.177,2020
+Wells Fargo,expense,1,enbpi,4,0.750,3392.033,27.046,2020
+Wells Fargo,expense,4,aci,4,1.000,7441.203,56.823,2020
+Wells Fargo,expense,4,arima_normal,4,1.000,7331.161,55.953,2020
+Wells Fargo,expense,4,enbpi,4,1.000,10537.060,80.395,2020
+Wells Fargo,revenue,1,aci,4,0.750,4237.831,25.710,2020
+Wells Fargo,revenue,1,arima_normal,4,0.750,4252.952,25.724,2020
+Wells Fargo,revenue,1,enbpi,4,0.750,4536.848,27.453,2020
+Wells Fargo,revenue,4,aci,4,0.250,9415.219,46.298,2020
+Wells Fargo,revenue,4,arima_normal,4,0.750,12751.331,62.721,2020
+Wells Fargo,revenue,4,enbpi,4,0.750,13320.146,65.520,2020
+Bank of America,expense,1,aci,67,0.940,2151.155,21.038,other
+Bank of America,expense,1,arima_normal,67,0.940,2153.722,20.951,other
+Bank of America,expense,1,enbpi,67,0.940,2203.773,21.541,other
+Bank of America,expense,4,aci,64,0.906,3459.222,32.141,other
+Bank of America,expense,4,arima_normal,64,0.859,3314.821,30.677,other
+Bank of America,expense,4,enbpi,64,0.891,3569.627,33.122,other
+Bank of America,revenue,1,aci,67,0.955,8358.174,47.567,other
+Bank of America,revenue,1,arima_normal,67,0.955,6584.152,36.802,other
+Bank of America,revenue,1,enbpi,67,0.955,7718.863,43.653,other
+Bank of America,revenue,4,aci,64,0.922,10163.310,55.086,other
+Bank of America,revenue,4,arima_normal,64,0.922,9481.458,51.141,other
+Bank of America,revenue,4,enbpi,64,0.984,10468.917,56.687,other
+Citibank,expense,1,aci,67,0.955,4671.894,55.357,other
+Citibank,expense,1,arima_normal,67,0.985,5537.448,64.895,other
+Citibank,expense,1,enbpi,67,0.970,4858.971,57.214,other
+Citibank,expense,4,aci,64,0.922,4887.081,57.331,other
+Citibank,expense,4,arima_normal,64,0.984,6085.284,69.169,other
+Citibank,expense,4,enbpi,64,0.938,5758.514,69.099,other
+Citibank,revenue,1,aci,67,0.970,7200.267,55.035,other
+Citibank,revenue,1,arima_normal,67,0.970,10151.751,73.808,other
+Citibank,revenue,1,enbpi,67,0.925,6831.583,49.829,other
+Citibank,revenue,4,aci,64,0.969,7242.881,57.277,other
+Citibank,revenue,4,arima_normal,64,1.000,10529.597,77.154,other
+Citibank,revenue,4,enbpi,64,0.953,7253.349,63.013,other
+Fifth Third,expense,1,aci,67,0.970,438.429,42.465,other
+Fifth Third,expense,1,arima_normal,67,0.955,419.435,39.573,other
+Fifth Third,expense,1,enbpi,67,0.970,495.657,47.685,other
+Fifth Third,expense,4,aci,64,0.859,501.151,45.482,other
+Fifth Third,expense,4,arima_normal,64,0.844,516.343,46.233,other
+Fifth Third,expense,4,enbpi,64,0.828,509.214,46.174,other
+Fifth Third,revenue,1,aci,67,0.910,1003.621,54.759,other
+Fifth Third,revenue,1,arima_normal,67,0.940,1030.892,54.290,other
+Fifth Third,revenue,1,enbpi,67,0.881,852.954,45.655,other
+Fifth Third,revenue,4,aci,64,0.922,1041.647,53.759,other
+Fifth Third,revenue,4,arima_normal,64,0.922,1353.245,68.827,other
+Fifth Third,revenue,4,enbpi,64,0.906,1065.343,54.663,other
+Huntington,expense,1,aci,67,0.910,455.010,79.084,other
+Huntington,expense,1,arima_normal,67,0.955,729.966,120.337,other
+Huntington,expense,1,enbpi,67,0.910,401.621,66.780,other
+Huntington,expense,4,aci,64,0.859,420.993,65.129,other
+Huntington,expense,4,arima_normal,64,0.938,796.194,127.090,other
+Huntington,expense,4,enbpi,64,0.828,392.118,61.465,other
+Huntington,revenue,1,aci,67,0.896,366.727,40.108,other
+Huntington,revenue,1,arima_normal,67,0.940,470.956,44.326,other
+Huntington,revenue,1,enbpi,67,0.925,447.558,47.885,other
+Huntington,revenue,4,aci,64,0.859,588.811,54.180,other
+Huntington,revenue,4,arima_normal,64,0.859,594.526,55.047,other
+Huntington,revenue,4,enbpi,64,0.844,592.896,54.170,other
+JPMorgan Chase,expense,1,aci,67,0.955,5582.118,38.346,other
+JPMorgan Chase,expense,1,arima_normal,67,0.970,6125.490,40.887,other
+JPMorgan Chase,expense,1,enbpi,67,0.985,6302.199,42.873,other
+JPMorgan Chase,expense,4,aci,64,0.969,7640.242,49.215,other
+JPMorgan Chase,expense,4,arima_normal,64,0.969,8279.145,52.221,other
+JPMorgan Chase,expense,4,enbpi,64,0.969,8802.962,56.305,other
+JPMorgan Chase,revenue,1,aci,67,0.970,9484.097,40.329,other
+JPMorgan Chase,revenue,1,arima_normal,67,0.985,10050.268,41.512,other
+JPMorgan Chase,revenue,1,enbpi,67,0.985,10384.740,43.263,other
+JPMorgan Chase,revenue,4,aci,64,0.953,14016.280,55.492,other
+JPMorgan Chase,revenue,4,arima_normal,64,0.953,15331.486,58.900,other
+JPMorgan Chase,revenue,4,enbpi,64,0.953,16019.368,61.972,other
+PNC,expense,1,aci,67,0.910,810.559,31.317,other
+PNC,expense,1,arima_normal,67,0.940,986.787,37.622,other
+PNC,expense,1,enbpi,67,0.896,821.712,31.585,other
+PNC,expense,4,aci,64,0.938,1844.628,68.256,other
+PNC,expense,4,arima_normal,64,0.953,1874.382,67.120,other
+PNC,expense,4,enbpi,64,0.938,1822.165,66.961,other
+PNC,revenue,1,aci,67,0.940,949.468,24.079,other
+PNC,revenue,1,arima_normal,67,0.970,1553.069,37.808,other
+PNC,revenue,1,enbpi,67,0.910,963.878,24.292,other
+PNC,revenue,4,aci,64,0.922,3300.997,80.194,other
+PNC,revenue,4,arima_normal,64,0.938,3111.387,71.740,other
+PNC,revenue,4,enbpi,64,0.938,3050.856,73.359,other
+TD Bank,expense,1,aci,67,0.910,726.483,55.334,other
+TD Bank,expense,1,arima_normal,67,0.970,1078.049,78.796,other
+TD Bank,expense,1,enbpi,67,0.940,846.960,63.782,other
+TD Bank,expense,4,aci,64,0.953,1539.316,105.099,other
+TD Bank,expense,4,arima_normal,64,0.969,1560.546,100.479,other
+TD Bank,expense,4,enbpi,64,0.969,1835.983,122.420,other
+TD Bank,revenue,1,aci,67,0.940,887.866,52.829,other
+TD Bank,revenue,1,arima_normal,67,0.970,1404.042,72.520,other
+TD Bank,revenue,1,enbpi,67,0.940,1075.269,61.454,other
+TD Bank,revenue,4,aci,64,0.953,1780.157,91.488,other
+TD Bank,revenue,4,arima_normal,64,0.969,2002.573,93.403,other
+TD Bank,revenue,4,enbpi,64,0.953,2313.443,112.921,other
+Truist,expense,1,aci,67,0.896,780.353,34.599,other
+Truist,expense,1,arima_normal,67,0.896,876.067,38.436,other
+Truist,expense,1,enbpi,67,0.836,770.959,34.608,other
+Truist,expense,4,aci,64,0.812,1567.441,56.077,other
+Truist,expense,4,arima_normal,64,0.797,1274.848,48.022,other
+Truist,expense,4,enbpi,64,0.812,1190.842,47.717,other
+Truist,revenue,1,aci,67,0.925,748.991,23.654,other
+Truist,revenue,1,arima_normal,67,0.896,721.413,21.388,other
+Truist,revenue,1,enbpi,67,0.925,780.327,24.407,other
+Truist,revenue,4,aci,64,0.812,1442.920,38.649,other
+Truist,revenue,4,arima_normal,64,0.844,1523.430,38.612,other
+Truist,revenue,4,enbpi,64,0.844,1336.351,36.837,other
+U.S. Bank,expense,1,aci,67,0.910,672.286,22.606,other
+U.S. Bank,expense,1,arima_normal,67,0.940,691.712,22.495,other
+U.S. Bank,expense,1,enbpi,67,0.940,740.985,24.792,other
+U.S. Bank,expense,4,aci,64,0.844,819.701,26.471,other
+U.S. Bank,expense,4,arima_normal,64,0.875,816.522,25.692,other
+U.S. Bank,expense,4,enbpi,64,0.891,890.844,28.532,other
+U.S. Bank,revenue,1,aci,67,0.896,582.021,10.587,other
+U.S. Bank,revenue,1,arima_normal,67,0.896,585.660,10.528,other
+U.S. Bank,revenue,1,enbpi,67,0.851,541.723,9.813,other
+U.S. Bank,revenue,4,aci,64,0.875,882.439,15.743,other
+U.S. Bank,revenue,4,arima_normal,64,0.844,824.304,14.552,other
+U.S. Bank,revenue,4,enbpi,64,0.859,832.547,14.874,other
+Wells Fargo,expense,1,aci,67,0.896,2863.116,27.493,other
+Wells Fargo,expense,1,arima_normal,67,0.896,2863.876,27.513,other
+Wells Fargo,expense,1,enbpi,67,0.896,2715.803,26.039,other
+Wells Fargo,expense,4,aci,64,0.938,7201.283,62.677,other
+Wells Fargo,expense,4,arima_normal,64,0.906,6516.371,55.921,other
+Wells Fargo,expense,4,enbpi,64,1.000,8456.422,72.994,other
+Wells Fargo,revenue,1,aci,67,0.985,4816.579,27.561,other
+Wells Fargo,revenue,1,arima_normal,67,0.985,4882.272,27.621,other
+Wells Fargo,revenue,1,enbpi,67,0.985,5368.753,30.532,other
+Wells Fargo,revenue,4,aci,64,0.969,10610.211,54.452,other
+Wells Fargo,revenue,4,arima_normal,64,0.938,12006.369,61.090,other
+Wells Fargo,revenue,4,enbpi,64,1.000,11948.973,61.554,other

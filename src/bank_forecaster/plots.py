@@ -12,12 +12,15 @@ BLUE, ORANGE, INK, GRAY = "#257de0", "#f47230", "#191919", "#666666"
 
 
 def plot_forecasts(data: pd.DataFrame, path: Path) -> None:
-    """data holds one model, target and horizon for all banks."""
+    """data holds one model, target and horizon for all banks, with a range if it has one."""
     figure, axes = plt.subplots(5, 2, figsize=(12, 14), sharex=True)
     for axis, (bank, rows) in zip(axes.flat, data.groupby("bank"), strict=True):
         dates = pd.PeriodIndex(rows["quarter"]).to_timestamp()
         for start, end in [("2008-01-01", "2010-01-01"), ("2020-01-01", "2021-01-01")]:
             axis.axvspan(pd.Timestamp(start), pd.Timestamp(end), color="#efefef", linewidth=0)
+        if "lower" in rows:
+            band = (rows["lower"] / 1000, rows["upper"] / 1000)
+            axis.fill_between(dates, *band, color=ORANGE, alpha=0.25, linewidth=0, label="Range")
         axis.plot(dates, rows["actual"] / 1000, color=BLUE, linewidth=2, label="Actual")
         axis.plot(dates, rows["forecast"] / 1000, color=ORANGE, linewidth=1.5, label="Forecast")
         axis.set_title(bank, loc="left", fontsize=11, color=INK)
@@ -37,7 +40,7 @@ def plot_forecasts(data: pd.DataFrame, path: Path) -> None:
         color=INK,
     )
     handles, labels = axes.flat[0].get_legend_handles_labels()
-    figure.legend(handles, labels, loc="upper right", ncols=2, frameon=False)
+    figure.legend(handles, labels, loc="upper right", ncols=3, frameon=False)
     figure.tight_layout(rect=(0, 0, 1, 0.985))
     figure.savefig(path, dpi=110)
     plt.close(figure)
