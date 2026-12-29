@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Forecasts bank revenue and expenses each quarter and saves the results to S3.
+
+Resources:
+  Results:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  Forecaster:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 2048
+      Timeout: 300
+      Environment:
+        Variables:
+          BUCKET: !Ref Results
+      Policies:
+        - S3WritePolicy:
+            BucketName: !Ref Results
+      Events:
+        # A few days after FDIC figures are assumed public (two month-ends after the quarter).
+        Quarterly:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 12 5 3,6,9,12 ? *)
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${Forecaster}
+      RetentionInDays: 90
+
+Outputs:
+  Bucket:
+    Value: !Ref Results
+  Function:
+    Value: !Ref Forecaster

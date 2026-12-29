@@ -10,21 +10,24 @@ Forecasts quarterly revenue and expenses for 10 large US banks.
 - 90% prediction intervals contain the real value 89% to 93% of the time overall, but as little
   as 65% in 2008-09.
 
+- A Monte Carlo simulator in Rust, an AI agent that writes the variance report, and an AWS job
+  that reruns the forecasts each quarter are built on top.
+
 - Revenue = net interest income + noninterest income
 - Expense = noninterest expense
 
 ## Set up
 
-You need Python 3.11+ and Docker.
+You need Python 3.11+, Docker and [Rust](https://rustup.rs).
 
 ```
 python -m venv .venv
 .venv\Scripts\activate            # Windows
 source .venv/bin/activate         # macOS or Linux
-pip install -e ".[dev]"
+pip install ./rust -e ".[dev]"
 ```
 
-Copy `.env.example` to `.env` and choose a password. No API keys are needed. Then:
+Copy `.env.example` to `.env` and choose a password. No API keys are needed, except for the agent. Then:
 
 ```
 docker compose up -d --wait
@@ -33,6 +36,7 @@ python -m bank_forecaster.quality   # prints the data-quality report
 python -m bank_forecaster.backtest  # every model and plot, about 6 minutes on 14 cores
 python -m bank_forecaster.breaks    # structural-break tests
 python -m bank_forecaster.intervals # 90% intervals, about 7 minutes on 14 cores
+python -m bank_forecaster.scenarios # Monte Carlo scenarios, a few seconds
 pytest                              # needs the database running
 ```
 
@@ -287,6 +291,87 @@ fair sample of the next error. That fails here for four reasons:
 EnbPI and ACI are built for time series, but they do not restore that guarantee. EnbPI relies on
 errors behaving similarly over time. ACI targets 90% on average over a long run, not in any given
 year. The 2008-09 rows show the difference.
+
+## Scenarios
+
+`python -m bank_forecaster.scenarios` simulates each bank's next four quarters 100,000 times. The
+simulator is written in Rust ([rust/src/lib.rs](rust/src/lib.rs)) and called from Python through
+PyO3. Each path runs the ARIMA(0,1,1) model from the interval section forward. Every quarter, it
+draws one past quarter's revenue and expense surprises together, so the two stay linked.
+
+| Scenario | Revenue shock | Expense shock | Surprises drawn from |
+|---|--:|--:|---|
+| Baseline | 0% | 0% | the bank's own past |
+| Crisis volatility | 0% | 0% | all banks in 2008-09 and 2020 |
+| Revenue -10% | -10% | 0% | the bank's own past |
+| Severe | -10% | +5% | all banks in 2008-09 and 2020 |
+
+These are what-ifs, not forecasts: the shock sizes are assumptions. Results are in
+[results/scenarios.csv](results/scenarios.csv).
+
+- **Merger quarters are left out of the draws**, along with the quarter after each. Without this,
+  2008-09 surprises average +6.6% for revenue, so a crisis would look like growth. The remaining
+  surprises are centred on zero. FDIC's merger list is incomplete, so some mergers remain.
+- **One quarter causes most simulated crisis losses.** Huntington's 2009 Q1 goodwill charge
+  multiplied its expense by about nine, and crisis scenarios can apply a similar jump to any bank.
+  Under crisis volatility, the chance that a bank's expense exceeds its revenue is 5% to 7% with
+  that quarter in the draws and 0% to 3% without it.
+- **Tests compare Rust with a separate NumPy version.** Percentiles agree within 1%.
+- **Speed:** a million paths take 0.03s in Rust on 20 threads and 0.26s in NumPy, about 8 times
+  faster. On one thread they are about equal, so the gain comes from using every core.
+  `python tests/benchmark_simulator.py` measures it.
+
+## Variance report agent
+
+`python -m bank_forecaster.agent` explains the latest quarter's results against the forecasts
+made one quarter earlier. It is a LangGraph graph that uses Claude:
+
+```
+variance table -> analyst <-> tools
+                     |  ^
+                     v  | numbers that do not match the data
+                   check -> report
+```
+
+- **Code calculates every number.** Claude chooses which banks to look into, calls two tools (bank
+  history and the Rust simulator) and writes the commentary.
+- **The check step** compares every number in a bank's section with that bank's own data. A mismatch
+  goes back to be fixed. After three failed drafts there is no report, only an error.
+- **What the check misses:** it ignores signs and wording, so "rose 5%" would pass if the data says
+  -5%. Read the report before relying on it.
+
+It needs a Claude API account and each run costs money:
+
+```
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python -m bank_forecaster.agent
+```
+
+The report is saved in `results/reports`. The tests use the real SDK with scripted replies, so they
+need no key. **The agent has not yet been run against the live API.**
+
+## AWS
+
+[aws/template.yaml](aws/template.yaml) defines a Lambda function that runs four times a year. It
+downloads the latest FDIC data, forecasts the next four quarters with 90% intervals, runs the
+scenarios and saves both as CSV files in a private S3 bucket. It needs no database. It may only
+write to that one bucket.
+
+It runs ARIMA, not the full model comparison. To deploy it, install the
+[SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html),
+sign in to AWS and run:
+
+```
+sam build --template aws/template.yaml
+sam deploy --guided --resolve-image-repos --capabilities CAPABILITY_IAM
+```
+
+At list prices this costs about $0.05 a month, almost all of it for storing the 0.46 GB image. Each
+new deployment stores another image until the old one is deleted.
+
+**It has not been deployed to AWS yet.** The container was tested on a PC under Lambda-like limits
+(read-only disk, 2 GB of memory) with a stand-in for S3. It took 18 seconds, and its results matched
+the PC's.
 
 ## Limitations
 

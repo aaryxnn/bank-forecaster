@@ -32,7 +32,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: pip install -e ".[dev]"
+      - run: cargo fmt --check && cargo clippy --locked -- -D warnings
+        working-directory: rust
+      - run: pip install ./rust -e ".[dev]"
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest

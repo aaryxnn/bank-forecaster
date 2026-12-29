@@ -1,0 +1,10 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "bank-simulator"
+version = "0.1.0"
+description = "Monte Carlo paths for bank revenue and expenses, written in Rust"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2"]
