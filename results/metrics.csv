@@ -1,0 +1,41 @@
+model,bank,target,horizon,n,mae,rmse,mase
+seasonal_naive,Bank of America,expense,1,79,654.902,827.971,1.005
+seasonal_naive,Bank of America,expense,4,76,663.539,839.480,1.029
+seasonal_naive,Bank of America,revenue,1,79,1735.666,2253.631,1.121
+seasonal_naive,Bank of America,revenue,4,76,1755.011,2281.064,1.149
+seasonal_naive,Citibank,expense,1,79,909.595,1453.209,0.823
+seasonal_naive,Citibank,expense,4,76,908.908,1467.977,0.823
+seasonal_naive,Citibank,revenue,1,79,1174.532,1520.485,0.900
+seasonal_naive,Citibank,revenue,4,76,1157.447,1510.607,0.892
+seasonal_naive,Fifth Third,expense,1,79,102.272,197.480,1.341
+seasonal_naive,Fifth Third,expense,4,76,101.946,199.903,1.389
+seasonal_naive,Fifth Third,revenue,1,79,258.820,422.465,1.361
+seasonal_naive,Fifth Third,revenue,4,76,264.992,430.105,1.480
+seasonal_naive,Huntington,expense,1,79,157.177,440.715,1.451
+seasonal_naive,Huntington,expense,4,76,161.465,449.107,1.497
+seasonal_naive,Huntington,revenue,1,79,131.812,210.031,1.709
+seasonal_naive,Huntington,revenue,4,76,133.714,212.783,1.838
+seasonal_naive,JPMorgan Chase,expense,1,79,1342.391,1733.087,1.058
+seasonal_naive,JPMorgan Chase,expense,4,76,1362.051,1755.468,1.080
+seasonal_naive,JPMorgan Chase,revenue,1,79,2276.247,3037.931,1.169
+seasonal_naive,JPMorgan Chase,revenue,4,76,2294.257,3071.229,1.207
+seasonal_naive,PNC,expense,1,79,207.896,345.036,1.405
+seasonal_naive,PNC,expense,4,76,213.004,351.425,1.666
+seasonal_naive,PNC,revenue,1,79,344.905,575.018,1.597
+seasonal_naive,PNC,revenue,4,76,354.826,585.859,2.033
+seasonal_naive,TD Bank,expense,1,79,187.858,412.769,1.748
+seasonal_naive,TD Bank,expense,4,76,193.576,420.746,2.026
+seasonal_naive,TD Bank,revenue,1,79,210.684,339.201,1.603
+seasonal_naive,TD Bank,revenue,4,76,218.106,345.797,1.866
+seasonal_naive,Truist,expense,1,79,391.061,1170.443,2.385
+seasonal_naive,Truist,expense,4,76,401.345,1193.027,2.694
+seasonal_naive,Truist,revenue,1,79,344.570,610.204,1.853
+seasonal_naive,Truist,revenue,4,76,343.232,617.533,2.009
+seasonal_naive,U.S. Bank,expense,1,79,212.778,320.191,1.300
+seasonal_naive,U.S. Bank,expense,4,76,219.028,326.201,1.375
+seasonal_naive,U.S. Bank,revenue,1,79,258.649,333.461,1.434
+seasonal_naive,U.S. Bank,revenue,4,76,267.226,339.781,1.564
+seasonal_naive,Wells Fargo,expense,1,79,795.738,1203.998,1.060
+seasonal_naive,Wells Fargo,expense,4,76,809.365,1224.034,1.152
+seasonal_naive,Wells Fargo,revenue,1,79,1294.224,1941.754,0.981
+seasonal_naive,Wells Fargo,revenue,4,76,1316.661,1974.303,1.075
